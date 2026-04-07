@@ -313,19 +313,18 @@
         </nav>
         <div class="flex items-center gap-3">
           <h1 id="db-header-title" class="font-headline font-semibold text-xl text-slate-900">Inicio</h1>
-          <!-- Toggle de rol -->
-          <div class="flex items-center gap-1 p-0.5 rounded-full border border-slate-200 bg-slate-50">
-            <button class="role-pill active" onclick="setRole('lider',this)">Líder</button>
-            <button class="role-pill" onclick="setRole('colaborador',this)">Colaborador</button>
-          </div>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <button class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#005696] hover:bg-blue-50 transition-all">
+      <div class="flex items-center gap-4">
+        <button class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#005696] hover:bg-blue-50 transition-all shrink-0">
           <span class="material-symbols-outlined" style="font-size:20px;">notifications</span>
           <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
         </button>
-        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=80&q=80" alt="Curator" class="w-9 h-9 rounded-full object-cover"/>
+        
+        <!-- Etiqueta de rol -->
+        <span class="px-3 py-1 rounded-full bg-[#005696] text-white text-[11px] uppercase tracking-wider font-bold shadow-sm shrink-0">Líder</span>
+
+        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=80&q=80" alt="Curator" class="w-9 h-9 rounded-full object-cover shrink-0"/>
       </div>
     </header>
 
@@ -383,57 +382,93 @@
 
           <!-- Próximas convocatorias a cerrar -->
           <div class="p-5">
-            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">Próximas convocatorias a cerrar</p>
-            <div class="flex items-start">
-              <!-- Convocatoria 1: Cierra Hoy -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-red-500 bg-red-50">
-                  <span class="material-symbols-outlined text-red-500" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">error</span>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#005696] mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined" style="font-size:16px;">library_books</span> Próximas convocatorias
+            </p>
+            
+            <!-- Bookshelf Container -->
+            <div class="border border-blue-200 bg-gradient-to-b from-slate-50 to-blue-50/50 rounded-2xl p-5 pt-6 pb-4 flex items-end gap-3.5 overflow-x-auto relative shadow-inner" style="border-bottom: 6px solid #005696;">
+              
+              <!-- Card 1: Agrotech -->
+              <div class="relative w-28 h-36 rounded-xl overflow-hidden shrink-0 shadow-md border border-slate-200/50 cursor-pointer group hover:-translate-y-2 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <div class="absolute inset-0 p-3 flex flex-col justify-between">
+                   <div class="w-6 h-6 rounded-full bg-red-500/90 text-white flex items-center justify-center backdrop-blur-sm self-end shadow-sm">
+                     <span class="material-symbols-outlined" style="font-size:12px;font-variation-settings:'FILL' 1;">error</span>
+                   </div>
+                   <div class="flex flex-col items-start">
+                     <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-blue-400 text-blue-300 leading-none inline-block shadow-sm mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Agrotecnología</span>
+                     <h3 class="text-[13px] font-bold text-white leading-tight mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Agrotech</h3>
+                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-red-500 text-white leading-tight inline-block shadow-sm">Cierra hoy</span>
+                   </div>
                 </div>
-                <p class="text-xs font-semibold text-red-600 text-center leading-tight">Agrotech</p>
-                <p class="text-xs text-red-500 font-bold text-center">Hoy</p>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-red-100 text-red-600">Cierra hoy</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:2px;background:linear-gradient(90deg,#ef4444,#f59e0b);margin-top:15px;border-radius:2px;"></div>
-              <!-- Convocatoria 2: Cierra pronto -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-amber-500 bg-amber-50">
-                  <span class="material-symbols-outlined text-amber-500" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">schedule</span>
+
+              <!-- Card 2: Renovables -->
+              <div class="relative w-28 h-36 rounded-xl overflow-hidden shrink-0 shadow-md border border-slate-200/50 cursor-pointer group hover:-translate-y-2 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <div class="absolute inset-0 p-3 flex flex-col justify-between">
+                   <div class="w-6 h-6 rounded-full bg-amber-500/90 text-white flex items-center justify-center backdrop-blur-sm self-end shadow-sm">
+                     <span class="material-symbols-outlined" style="font-size:12px;font-variation-settings:'FILL' 1;">schedule</span>
+                   </div>
+                   <div class="flex flex-col items-start">
+                     <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-blue-400 text-blue-300 leading-none inline-block shadow-sm mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Sostenibilidad</span>
+                     <h3 class="text-[13px] font-bold text-white leading-tight mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Renovables</h3>
+                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500 text-white leading-tight inline-block shadow-sm">En 2 días</span>
+                   </div>
                 </div>
-                <p class="text-xs font-semibold text-slate-800 text-center leading-tight">Renovables</p>
-                <p class="text-xs text-slate-500 font-medium text-center">9 Abr</p>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-700">En 2 días</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:2px;background:linear-gradient(90deg,#f59e0b,#005696);margin-top:15px;border-radius:2px;"></div>
-              <!-- Convocatoria 3: Abierta -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-[#005696] bg-blue-50">
-                  <span class="material-symbols-outlined text-[#005696]" style="font-size:14px;">campaign</span>
+
+              <!-- Card 3: EdTech Sur -->
+              <div class="relative w-28 h-36 rounded-xl overflow-hidden shrink-0 shadow-md border border-slate-200/50 cursor-pointer group hover:-translate-y-2 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <div class="absolute inset-0 p-3 flex flex-col justify-between">
+                   <div class="w-6 h-6 rounded-full bg-blue-500/80 text-white flex items-center justify-center backdrop-blur-sm self-end shadow-sm">
+                     <span class="material-symbols-outlined" style="font-size:12px;">campaign</span>
+                   </div>
+                   <div class="flex flex-col items-start">
+                     <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-blue-400 text-blue-300 leading-none inline-block shadow-sm mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Educación</span>
+                     <h3 class="text-[13px] font-bold text-white leading-tight mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">EdTech Sur</h3>
+                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/90 text-white leading-tight inline-block shadow-sm">15 Abr</span>
+                   </div>
                 </div>
-                <p class="text-xs font-semibold text-slate-700 text-center leading-tight">EdTech Sur</p>
-                <p class="text-xs text-slate-400 text-center">15 Abr</p>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-[#005696]">Abierta</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:2px;background:rgba(148,163,184,0.3);margin-top:15px;border-radius:2px;"></div>
-              <!-- Convocatoria 4: Abierta -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-60 cursor-pointer hover:opacity-100 transition-all">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border border-slate-300 bg-slate-50">
-                  <span class="material-symbols-outlined text-slate-400" style="font-size:14px;">campaign</span>
+
+              <!-- Card 4: MedTech -->
+              <div class="relative w-28 h-36 rounded-xl overflow-hidden shrink-0 shadow-sm border border-slate-200/50 cursor-pointer group hover:-translate-y-2 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <div class="absolute inset-0 p-3 flex flex-col justify-between">
+                   <div class="w-6 h-6 rounded-full bg-slate-500/80 text-white flex items-center justify-center backdrop-blur-sm self-end shadow-sm">
+                     <span class="material-symbols-outlined" style="font-size:12px;">campaign</span>
+                   </div>
+                   <div class="flex flex-col items-start">
+                     <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-blue-400 text-blue-300 leading-none inline-block shadow-sm mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Salud & Tech</span>
+                     <h3 class="text-[13px] font-bold text-slate-100 leading-tight mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">MedTech</h3>
+                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-600/90 text-white leading-tight inline-block shadow-sm">25 Abr</span>
+                   </div>
                 </div>
-                <p class="text-xs font-medium text-slate-500 text-center leading-tight">MedTech</p>
-                <p class="text-xs text-slate-400 text-center">25 Abr</p>
-                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">Abierta</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:2px;background:rgba(148,163,184,0.2);margin-top:15px;border-radius:2px;"></div>
-              <!-- Convocatoria 5: Próximamente -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-40 cursor-pointer hover:opacity-100 transition-all">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border border-slate-200 bg-slate-50">
-                  <span class="material-symbols-outlined text-slate-300" style="font-size:14px;">event_upcoming</span>
+
+              <!-- Card 5: BioTech -->
+              <div class="relative w-28 h-36 rounded-xl overflow-hidden shrink-0 shadow-sm border border-slate-200/50 cursor-pointer group hover:-translate-y-2 transition-all duration-300 opacity-90 hover:opacity-100">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+                <div class="absolute inset-0 p-3 flex flex-col justify-between">
+                   <div class="w-6 h-6 rounded-full bg-slate-400/80 text-white flex items-center justify-center backdrop-blur-sm self-end shadow-sm">
+                     <span class="material-symbols-outlined" style="font-size:12px;">event_upcoming</span>
+                   </div>
+                   <div class="flex flex-col items-start">
+                     <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-blue-400 text-blue-300 leading-none inline-block shadow-sm mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">Biotecnología</span>
+                     <h3 class="text-[13px] font-bold text-slate-200 leading-tight mb-1" style="text-shadow: 0 1px 2px rgba(0,0,0,0.8);">BioTech</h3>
+                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-transparent border border-slate-300 text-slate-200 leading-tight inline-block shadow-sm">Futura</span>
+                   </div>
                 </div>
-                <p class="text-xs font-medium text-slate-400 text-center leading-tight">BioTech</p>
-                <p class="text-xs text-slate-400 text-center">5 May</p>
-                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-50 text-slate-400 border border-slate-100">Futura</span>
               </div>
+
             </div>
           </div>
 
@@ -550,33 +585,18 @@
           </div>
 
           <!-- Recursos del Centro -->
-          <div>
-            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center gap-2" style="background:#f8fafc;">
-              <span class="material-symbols-outlined" style="font-size:16px;color:#005696;">folder_zip</span>
-              <p class="text-sm font-semibold text-slate-800">Recursos del Centro</p>
+          <div id="recursos-widget" style="display: none;">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between" style="background:#f8fafc;">
+              <div class="flex items-center gap-2 flex-1 min-w-0 pr-2">
+                <span class="material-symbols-outlined shrink-0" style="font-size:16px;color:#005696;">folder_zip</span>
+                <p class="text-sm font-semibold text-slate-800 truncate" id="recursos-title">Recursos del Centro</p>
+              </div>
+              <button onclick="cycleRecursos()" id="recursos-cycle-btn" class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200 transition-colors text-[#005696] shrink-0" style="display: none;" title="Cambiar convocatoria">
+                <span class="material-symbols-outlined" style="font-size:16px;">swap_horiz</span>
+              </button>
             </div>
-            <div class="divide-y divide-slate-50">
-              <a href="#" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 transition-colors">
-                <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:#fee2e2;">
-                  <span class="material-symbols-outlined" style="font-size:14px;color:#ef4444;">picture_as_pdf</span>
-                </div>
-                <p class="text-xs font-semibold text-slate-700 flex-1">Bases de la convocatoria 2024</p>
-                <span class="material-symbols-outlined text-slate-300" style="font-size:15px;">download</span>
-              </a>
-              <a href="#" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 transition-colors">
-                <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:#eff6ff;">
-                  <span class="material-symbols-outlined" style="font-size:14px;color:#005696;">description</span>
-                </div>
-                <p class="text-xs font-semibold text-slate-700 flex-1">Plantilla — Informe técnico</p>
-                <span class="material-symbols-outlined text-slate-300" style="font-size:15px;">download</span>
-              </a>
-              <a href="#" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 transition-colors">
-                <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:#f0fdf4;">
-                  <span class="material-symbols-outlined" style="font-size:14px;color:#059669;">menu_book</span>
-                </div>
-                <p class="text-xs font-semibold text-slate-700 flex-1">Guía de bitácora de proyecto</p>
-                <span class="material-symbols-outlined text-slate-300" style="font-size:15px;">download</span>
-              </a>
+            <div class="divide-y divide-slate-50" id="recursos-list">
+              <!-- Dynamically populated -->
             </div>
           </div>
 
@@ -1826,21 +1846,38 @@
       title: 'Energía Renovable 2024', area: 'Área: Sostenibilidad', cierre: 'Cierre: 20 Abr', slots: '3 plazas disponibles',
       image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80',
       desc: 'Desarrolla soluciones tecnológicas orientadas a la generación y gestión de energías renovables. El proyecto busca equipos multidisciplinarios con experiencia en IoT, electrónica o software embebido.',
+      recursos: [
+        { name: 'Bases de la convocatoria ER 2024', type: 'pdf', color: 'red' },
+        { name: 'Plantilla — Propuesta técnica de IoT', type: 'doc', color: 'blue' }
+      ]
     },
     {
       title: 'Salud Digital Perú', area: 'Área: Salud & Tech', cierre: 'Cierre: 30 Abr', slots: '5 plazas disponibles',
       image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80',
       desc: 'Crea herramientas digitales para mejorar el acceso y la calidad de los servicios de salud en zonas urbanas y rurales del Perú. Buscamos soluciones escalables con impacto social medible.',
+      recursos: [
+        { name: 'Términos de referencia Salud Digital', type: 'pdf', color: 'red' },
+        { name: 'Guía de métricas de impacto', type: 'book', color: 'green' }
+      ]
     },
     {
       title: 'Robótica Educativa', area: 'Área: Educación', cierre: 'Cierre: 5 May', slots: '4 plazas disponibles',
       image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80',
       desc: 'Diseña plataformas y dispositivos robóticos que faciliten el aprendizaje STEM en colegios. El proyecto prioriza soluciones de bajo costo y alta reproducibilidad para escuelas públicas.',
+      recursos: [
+        { name: 'Requisitos de hardware educativo', type: 'pdf', color: 'red' },
+        { name: 'Esquemas base de robótica', type: 'doc', color: 'blue' },
+        { name: 'Manual de usuario STEM', type: 'book', color: 'green' }
+      ]
     },
     {
       title: 'Agro Innovación', area: 'Área: Agrotecnología', cierre: 'Cierre: 15 May', slots: '2 plazas disponibles',
       image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=900&q=80',
       desc: 'Desarrolla tecnología aplicada al sector agrícola: monitoreo de cultivos, automatización de riego o análisis de suelos mediante sensores e inteligencia artificial.',
+      recursos: [
+        { name: 'Bases concurso Agro Innovación', type: 'pdf', color: 'red' },
+        { name: 'Datos meteorológicos y de suelo 2023', type: 'doc', color: 'blue' }
+      ]
     }
   ];
 
@@ -1966,11 +2003,73 @@
     }
   }
 
+  let currentRecursosIdx = 0;
+
+  window.cycleRecursos = function() {
+    if (starredConvs.size > 1) {
+      currentRecursosIdx++;
+      if (currentRecursosIdx >= starredConvs.size) {
+        currentRecursosIdx = 0;
+      }
+      updateRecursosWidget();
+    }
+  }
+
+  window.updateRecursosWidget = function() {
+    const rWidget = document.getElementById('recursos-widget');
+    const rTitle = document.getElementById('recursos-title');
+    const rList = document.getElementById('recursos-list');
+    const rCycleBtn = document.getElementById('recursos-cycle-btn');
+
+    if (!rWidget || !rTitle || !rList) return;
+
+    if (starredConvs.size > 0) {
+      rWidget.style.display = 'block';
+      if (rCycleBtn) rCycleBtn.style.display = starredConvs.size > 1 ? 'flex' : 'none';
+
+      const arr = Array.from(starredConvs);
+      if (currentRecursosIdx >= arr.length) currentRecursosIdx = 0;
+      const c = convocatoriasModal[arr[currentRecursosIdx]];
+      
+      rTitle.textContent = `Recursos del Centro (${c.title})`;
+      
+      let html = '';
+      if (c.recursos && c.recursos.length > 0) {
+        c.recursos.forEach(r => {
+          let icon = 'description';
+          let bg = '#eff6ff';
+          let fg = '#005696';
+          
+          if (r.type === 'pdf') { icon = 'picture_as_pdf'; bg = '#fee2e2'; fg = '#ef4444'; }
+          else if (r.type === 'book') { icon = 'menu_book'; bg = '#f0fdf4'; fg = '#059669'; }
+          
+          html += `
+            <a href="#" onclick="openPreviewModal('${r.name}', '${r.type}'); return false;" class="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 transition-colors">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:${bg};">
+                <span class="material-symbols-outlined" style="font-size:14px;color:${fg};">${icon}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-700 flex-1">${r.name}</p>
+              <span class="material-symbols-outlined text-slate-300" style="font-size:15px;">download</span>
+            </a>
+          `;
+        });
+      } else {
+        html = '<div class="px-5 py-4 text-xs text-slate-500 text-center">No hay recursos disponibles</div>';
+      }
+      
+      rList.innerHTML = html;
+    } else {
+      rWidget.style.display = 'none';
+      currentRecursosIdx = 0;
+    }
+  }
+
   window.toggleStar = function() {
     if (starredConvs.has(activeConv)) starredConvs.delete(activeConv);
     else starredConvs.add(activeConv);
     selectConvocatoria(activeConv);
     updateDashboardWidget();
+    updateRecursosWidget();
   }
 
   window.openPostularForm = function() {
@@ -2003,5 +2102,80 @@
       label.style.color = '#005696';
     }
   }
+  window.openPreviewModal = function(name, type) {
+    const m = document.getElementById('preview-modal');
+    document.getElementById('preview-title').textContent = name;
+    
+    let icon = 'description';
+    let bg = '#eff6ff';
+    let fg = '#005696';
+    
+    if (type === 'pdf') { icon = 'picture_as_pdf'; bg = '#fee2e2'; fg = '#ef4444'; }
+    else if (type === 'book') { icon = 'menu_book'; bg = '#f0fdf4'; fg = '#059669'; }
+    
+    const iconBtn = document.getElementById('preview-icon');
+    const iconBg = document.getElementById('preview-icon-bg');
+    iconBtn.textContent = icon;
+    iconBtn.style.color = fg;
+    iconBg.style.background = bg;
+
+    m.style.pointerEvents = 'auto';
+    gsap.to(m, { opacity: 1, duration: 0.2, ease: 'power2.out' });
+    gsap.fromTo(m.querySelector('.bg-slate-100'), { scale: 0.96, y: 12 }, { scale: 1, y: 0, duration: 0.28, ease: 'back.out(1.5)' });
+  }
+
+  window.closePreviewModal = function() {
+    const m = document.getElementById('preview-modal');
+    gsap.to(m, { opacity: 0, duration: 0.18, ease: 'power2.in',
+      onComplete() { m.style.pointerEvents = 'none'; }
+    });
+  }
 </script>
+
+<!-- ══ Modal: Previsualización de Recurso ══ -->
+<div id="preview-modal" class="fixed inset-0 z-[400] flex items-center justify-center opacity-0 pointer-events-none" style="background:rgba(15,23,42,.6);backdrop-filter:blur(4px);">
+  <div class="w-full bg-slate-100 rounded-2xl overflow-hidden mx-4 flex flex-col shadow-2xl" style="max-width:800px;height:85vh;max-height:800px;">
+    
+    <!-- Div header -->
+    <div class="px-5 py-4 bg-white border-b border-slate-200 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-blue-50 text-[#005696] shrink-0" id="preview-icon-bg">
+          <span class="material-symbols-outlined" id="preview-icon" style="font-size:20px;">description</span>
+        </div>
+        <div class="flex-1 min-w-0 pr-4">
+          <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-0.5">Previsualización</p>
+          <h3 id="preview-title" class="font-headline font-bold text-slate-800 text-base leading-tight truncate">Documento</h3>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="px-4 py-2 bg-white border border-slate-200 hover:bg-[#005696] hover:text-white hover:border-[#005696] text-slate-600 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined" style="font-size:18px;">download</span> Descargar
+        </button>
+        <button onclick="closePreviewModal()" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Div content -->
+    <div class="flex-1 overflow-auto p-8 flex justify-center bg-slate-100/50">
+       <div class="bg-white shadow-sm border border-slate-200 w-full max-w-[600px] h-[800px] rounded p-10 flex flex-col gap-4">
+         <div class="w-1/3 h-4 bg-slate-200 rounded"></div>
+         <div class="w-full h-8 bg-slate-100 rounded mt-4"></div>
+         <div class="w-full h-2 bg-slate-100 rounded mt-2"></div>
+         <div class="w-[90%] h-2 bg-slate-100 rounded"></div>
+         <div class="w-full h-2 bg-slate-100 rounded"></div>
+         <div class="w-[85%] h-2 bg-slate-100 rounded"></div>
+         <div class="w-full h-32 bg-slate-50 rounded mt-6 border border-slate-100 flex items-center justify-center text-slate-300">
+           <span class="material-symbols-outlined" style="font-size: 40px;">image</span>
+         </div>
+         <div class="w-full h-2 bg-slate-100 rounded mt-6"></div>
+         <div class="w-[90%] h-2 bg-slate-100 rounded"></div>
+         <div class="w-full h-2 bg-slate-100 rounded"></div>
+         <div class="w-[85%] h-2 bg-slate-100 rounded"></div>
+         <div class="w-full h-2 bg-slate-100 rounded"></div>
+       </div>
+    </div>
+  </div>
+</div>
 </body></html>
