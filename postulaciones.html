@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Postulaciones — InsideBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          headline: ["Epilogue"],
+          body:     ["Manrope"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Manrope', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Sidebar nav */
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: #64748b;
+    transition: all .15s ease; text-decoration: none;
+  }
+  .nav-item:hover { color: #005696; background: rgba(0,86,150,0.06); }
+  .nav-item:hover .material-symbols-outlined { color: #005696; }
+  .nav-item.active { background: rgba(0,86,150,0.09); color: #005696; font-weight: 600; }
+  .nav-item.active .material-symbols-outlined { color: #005696; }
+
+  /* Card hover */
+  .project-card { transition: transform .18s ease, box-shadow .18s ease; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,86,150,0.12); }
+
+  /* Progress bar */
+  .progress-track { background: rgba(15,23,42,0.07); border-radius: 99px; overflow: hidden; }
+  .progress-fill  { border-radius: 99px; height: 100%; }
+
+  /* Status badges — paleta semántica */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 99px; font-size: 11px;
+    font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .badge-active    { background: #d1fae5; color: #059669; }
+  .badge-review    { background: #fef3c7; color: #d97706; }
+  .badge-completed { background: #f1f5f9; color: #475569; }
+  .badge-open      { background: rgba(0,86,150,0.1); color: #005696; }
+
+  /* Tab underline */
+  .tab-btn { position: relative; padding-bottom: 10px; color: #64748b; font-weight: 600; font-size: 14px; transition: color .15s; }
+  .tab-btn:hover { color: #005696; }
+  .tab-btn.active { color: #005696; }
+  .tab-btn.active::after {
+    content:''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: #005696; border-radius: 99px;
+  }
+
+  /* Milestone connector line */
+  .milestone-line { width: 2px; background: #e2e8f0; margin: 2px 0 2px 13px; height: 16px; }
+  .milestone-line.done { background: linear-gradient(180deg,#059669,#059669); }
+
+  /* View toggle */
+  .view-toggle { color: #64748b; }
+  .active-view { background: rgba(0,86,150,0.1); color: #005696; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(15,23,42,.12); border-radius: 99px; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex overflow-hidden h-screen">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="w-64 h-full flex flex-col border-r border-slate-200 shrink-0 bg-white">
+  <!-- Logo -->
+  <div class="flex items-center px-6 py-6 border-b border-slate-100">
+    <img alt="Logo Tecsup" class="h-20 w-auto object-contain object-left transform -translate-x-3" src="logo.png" />
+  </div>
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+    <a href="code.html?from=dashboard" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">home</span>
+      <span>Inicio</span>
+    </a>
+    <a href="mis-proyectos.html" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">folder_open</span>
+      <span>Mis Proyectos</span>
+    </a>
+    <a href="#" class="nav-item active">
+      <span class="material-symbols-outlined" style="font-size:20px;">campaign</span>
+      <span>Postulaciones</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">group</span>
+      <span>Mi Equipo</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">edit_note</span>
+      <span>Bitácoras</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">school</span>
+      <span>Mi Asesor</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="material-symbols-outlined" style="font-size:20px;">badge</span>
+      <span>Mi Perfil</span>
+    </a>
+  </nav>
+  <!-- User -->
+  <div class="px-4 py-4 border-t border-slate-100 flex items-center gap-3">
+    <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=80&q=80" alt="Curator" class="w-8 h-8 rounded-full object-cover shrink-0"/>
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-semibold text-slate-800 truncate">Curator</p>
+      <p class="text-xs text-slate-400 truncate">curator@insidebox.com</p>
+    </div>
+    <a href="code.html" class="text-slate-400 hover:text-slate-700 transition-colors shrink-0" title="Cerrar sesión">
+      <span class="material-symbols-outlined" style="font-size:18px;">logout</span>
+    </a>
+  </div>
+</aside>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="flex-1 flex flex-col overflow-hidden">
+
+  <!-- Top bar -->
+  <header class="flex items-center justify-between px-10 py-5 border-b border-slate-200 bg-white shrink-0">
+    <div>
+      <h1 class="font-headline font-semibold text-xl text-slate-900 leading-tight">Postulaciones</h1>
+      <p class="text-xs font-medium text-slate-500 mt-0.5">Explora y postula a nuevas convocatorias</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="relative w-9 h-9 rounded-full flex items-center justify-center text-slate-500 hover:text-[#005696] hover:bg-blue-50 transition-all">
+        <span class="material-symbols-outlined" style="font-size:20px;">notifications</span>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+      <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=80&q=80" alt="Curator" class="w-9 h-9 rounded-full object-cover"/>
+    </div>
+  </header>
+
+  <!-- Scrollable body -->
+  <div class="flex-1 overflow-y-auto px-10 pt-4 pb-8">
+
+    <!-- ══ SECCIÓN: TABLÓN DE CONVOCATORIAS ══ -->
+    <div id="section-postulaciones" style="flex:1;overflow-y:auto;padding:24px 32px 32px;display:block;">
+
+      <!-- Filtros -->
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="font-headline font-semibold text-slate-900 text-lg">Convocatorias abiertas</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Explora y postula a proyectos de innovación</p>
+        </div>
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-slate-200">
+          <button class="conv-filter active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all" onclick="setFilter(this)">Todas</button>
+          <button class="conv-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-700 transition-all" onclick="setFilter(this)">Sostenibilidad</button>
+          <button class="conv-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-700 transition-all" onclick="setFilter(this)">Salud</button>
+          <button class="conv-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-700 transition-all" onclick="setFilter(this)">Educación</button>
+          <button class="conv-filter px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-700 transition-all" onclick="setFilter(this)">Agrotecnología</button>
+        </div>
+      </div>
+
+      <div class="flex gap-6 items-start">
+
+        <!-- Tablón: grid de cards -->
+        <div class="flex-[3] min-w-0 grid grid-cols-2 gap-4" style="grid-auto-rows:340px;">
+
+          <!-- Card 0 -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" style="height:340px;">
+            <div class="relative shrink-0 overflow-hidden" style="height:160px;">
+              <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80"/>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 30%,rgba(0,0,0,0.65) 100%);"></div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md mb-1 inline-block" style="background:rgba(0,86,150,0.75);color:#fff;">Abierta</span>
+                <h3 class="font-headline font-bold text-white text-base leading-tight">Energía Renovable 2024</h3>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col min-h-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Sostenibilidad</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Cierre 20 Abr</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">3 plazas</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed flex-1 overflow-hidden" style="display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">Desarrolla soluciones para la generación y gestión de energías renovables con equipos multidisciplinarios.</p>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
+                <button id="star-btn-0" onclick="toggleStar(0,this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-400 transition-all shrink-0">
+                  <span class="material-symbols-outlined" style="font-size:16px;">star</span>
+                </button>
+                <button onclick="openPostulacionForm(0)" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center justify-center gap-1 hover:brightness-110 transition-all" style="background:#005696;">
+                  Postular <span class="material-symbols-outlined" style="font-size:13px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 1 -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" style="height:340px;">
+            <div class="relative shrink-0 overflow-hidden" style="height:160px;">
+              <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80"/>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 30%,rgba(0,0,0,0.65) 100%);"></div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md mb-1 inline-block" style="background:rgba(0,86,150,0.75);color:#fff;">Abierta</span>
+                <h3 class="font-headline font-bold text-white text-base leading-tight">Salud Digital Perú</h3>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col min-h-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Salud & Tech</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Cierre 30 Abr</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">5 plazas</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed flex-1 overflow-hidden" style="display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">Crea herramientas digitales para mejorar el acceso y calidad de los servicios de salud en zonas urbanas y rurales.</p>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
+                <button id="star-btn-1" onclick="toggleStar(1,this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-400 transition-all shrink-0">
+                  <span class="material-symbols-outlined" style="font-size:16px;">star</span>
+                </button>
+                <button onclick="openPostulacionForm(1)" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center justify-center gap-1 hover:brightness-110 transition-all" style="background:#005696;">
+                  Postular <span class="material-symbols-outlined" style="font-size:13px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" style="height:340px;">
+            <div class="relative shrink-0 overflow-hidden" style="height:160px;">
+              <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=700&q=80"/>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 30%,rgba(0,0,0,0.65) 100%);"></div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md mb-1 inline-block" style="background:rgba(0,86,150,0.75);color:#fff;">Abierta</span>
+                <h3 class="font-headline font-bold text-white text-base leading-tight">Robótica Educativa</h3>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col min-h-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Educación</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Cierre 5 May</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">4 plazas</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed flex-1 overflow-hidden" style="display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">Diseña plataformas robóticas que faciliten el aprendizaje STEM en colegios públicos a bajo costo.</p>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
+                <button id="star-btn-2" onclick="toggleStar(2,this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-400 transition-all shrink-0">
+                  <span class="material-symbols-outlined" style="font-size:16px;">star</span>
+                </button>
+                <button onclick="openPostulacionForm(2)" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center justify-center gap-1 hover:brightness-110 transition-all" style="background:#005696;">
+                  Postular <span class="material-symbols-outlined" style="font-size:13px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col" style="height:340px;">
+            <div class="relative shrink-0 overflow-hidden" style="height:160px;">
+              <img class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=700&q=80"/>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 30%,rgba(0,0,0,0.65) 100%);"></div>
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md mb-1 inline-block" style="background:rgba(0,86,150,0.75);color:#fff;">Abierta</span>
+                <h3 class="font-headline font-bold text-white text-base leading-tight">Agro Innovación</h3>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col min-h-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Agrotecnología</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">Cierre 15 May</span>
+                <span class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">2 plazas</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed flex-1 overflow-hidden" style="display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">Desarrolla tecnología aplicada al sector agrícola: monitoreo de cultivos, riego automatizado o análisis de suelos.</p>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100">
+                <button id="star-btn-3" onclick="toggleStar(3,this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-400 transition-all shrink-0">
+                  <span class="material-symbols-outlined" style="font-size:16px;">star</span>
+                </button>
+                <button onclick="openPostulacionForm(3)" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center justify-center gap-1 hover:brightness-110 transition-all" style="background:#005696;">
+                  Postular <span class="material-symbols-outlined" style="font-size:13px;">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /grid cards -->
+
+        <!-- Sidebar: Mis postulaciones -->
+        <div class="w-72 shrink-0 space-y-4">
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between" style="background:#f8fafc;">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px;color:#005696;">send</span>
+                <p class="text-sm font-semibold text-slate-800">Mis postulaciones</p>
+              </div>
+              <span class="text-xs font-bold text-white px-2 py-0.5 rounded-full" style="background:#005696;">3</span>
+            </div>
+            <div class="divide-y divide-slate-100">
+
+              <!-- Postulación 1: En revisión -->
+              <div class="px-5 py-4">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <p class="text-xs font-semibold text-slate-800 leading-tight">Energía Renovable 2024</p>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0" style="background:#fef3c7;color:#d97706;">En revisión</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-2.5">Enviada el 1 Abr</p>
+                <div class="flex items-center gap-1">
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full flex items-center justify-center" style="background:#005696;"><span class="material-symbols-outlined text-white" style="font-size:9px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;">check</span></div>
+                    <span class="text-xs font-medium" style="color:#005696;">Enviada</span>
+                  </div>
+                  <div class="flex-1 h-px" style="background:#d97706;"></div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center" style="border-color:#d97706;background:#fef3c7;"><span class="material-symbols-outlined" style="font-size:9px;color:#d97706;">more_horiz</span></div>
+                    <span class="text-xs font-semibold" style="color:#d97706;">Revisión</span>
+                  </div>
+                  <div class="flex-1 h-px bg-slate-200"></div>
+                  <div class="flex items-center gap-1 opacity-40">
+                    <div class="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div>
+                    <span class="text-xs text-slate-400">Resultado</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Postulación 2: Aprobada -->
+              <div class="px-5 py-4">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <p class="text-xs font-semibold text-slate-800 leading-tight">Salud Digital Perú</p>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0" style="background:#d1fae5;color:#059669;">Aprobada</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-2.5">Enviada el 15 Mar</p>
+                <div class="flex items-center gap-1">
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full flex items-center justify-center" style="background:#059669;"><span class="material-symbols-outlined text-white" style="font-size:9px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;">check</span></div>
+                    <span class="text-xs font-medium" style="color:#059669;">Enviada</span>
+                  </div>
+                  <div class="flex-1 h-px" style="background:#059669;"></div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full flex items-center justify-center" style="background:#059669;"><span class="material-symbols-outlined text-white" style="font-size:9px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;">check</span></div>
+                    <span class="text-xs font-medium" style="color:#059669;">Revisión</span>
+                  </div>
+                  <div class="flex-1 h-px" style="background:#059669;"></div>
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full flex items-center justify-center" style="background:#059669;"><span class="material-symbols-outlined text-white" style="font-size:9px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;">check</span></div>
+                    <span class="text-xs font-semibold" style="color:#059669;">Aprobada</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Postulación 3: Enviada -->
+              <div class="px-5 py-4">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <p class="text-xs font-semibold text-slate-800 leading-tight">Robótica Educativa</p>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0" style="background:rgba(0,86,150,0.1);color:#005696;">Enviada</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-2.5">Enviada el 28 Mar</p>
+                <div class="flex items-center gap-1">
+                  <div class="flex items-center gap-1">
+                    <div class="w-4 h-4 rounded-full flex items-center justify-center" style="background:#005696;"><span class="material-symbols-outlined text-white" style="font-size:9px;font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;">check</span></div>
+                    <span class="text-xs font-semibold" style="color:#005696;">Enviada</span>
+                  </div>
+                  <div class="flex-1 h-px bg-slate-200"></div>
+                  <div class="flex items-center gap-1 opacity-40">
+                    <div class="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div>
+                    <span class="text-xs text-slate-400">Revisión</span>
+                  </div>
+                  <div class="flex-1 h-px bg-slate-200"></div>
+                  <div class="flex items-center gap-1 opacity-40">
+                    <div class="w-4 h-4 rounded-full bg-slate-100 border border-slate-200"></div>
+                    <span class="text-xs text-slate-400">Resultado</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /sidebar -->
+
+      </div>
+    </div><!-- /section-postulaciones -->
+
+    <!-- ══ SECCIÓN: FORMULARIO DE POSTULACIÓN ══ -->
+    <div id="section-postulacion-form" style="flex:1;overflow-y:auto;padding:24px 32px 32px;display:block;">
+
+      <!-- Nav de retorno -->
+      <div class="flex items-center gap-3 mb-5">
+        <button onclick="showSection('postulaciones')" class="flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-[#005696] transition-colors uppercase tracking-widest">
+          <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
+          Convocatorias
+        </button>
+        <span class="text-slate-200">·</span>
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Postulación:</p>
+        <p id="pf-conv-name" class="text-sm font-semibold text-slate-800"></p>
+      </div>
+
+      <div class="flex gap-6 items-start">
+
+        <!-- Columna izquierda: formulario -->
+        <div class="flex-[3] min-w-0 space-y-4">
+
+          <!-- Resumen de convocatoria -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="relative h-28 shrink-0">
+              <img id="pf-conv-img" class="absolute inset-0 w-full h-full object-cover" src=""/>
+              <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 20%,rgba(0,0,0,0.7) 100%);"></div>
+              <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between">
+                <h3 id="pf-conv-title" class="font-headline font-bold text-white text-base leading-tight"></h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md" style="background:rgba(0,86,150,0.8);color:#fff;">Abierta</span>
+              </div>
+            </div>
+            <div class="flex gap-2 px-5 py-3">
+              <span id="pf-conv-area" class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md"></span>
+              <span id="pf-conv-cierre" class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md"></span>
+              <span id="pf-conv-slots" class="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md"></span>
+            </div>
+          </div>
+
+          <!-- Paso 1: Propuesta -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100" style="background:#f8fafc;">
+              <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:#005696;">1</div>
+              <p class="text-sm font-semibold text-slate-800">Propuesta de proyecto</p>
+            </div>
+            <div class="px-5 py-4 space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Título del proyecto <span class="text-red-400">*</span></label>
+                <input type="text" placeholder="Ej: Sistema de monitoreo de energía solar en tiempo real" class="w-full text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#005696] transition-colors"/>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Problema que resuelve <span class="text-red-400">*</span></label>
+                <textarea rows="3" placeholder="Describe el problema principal que tu proyecto pretende resolver..." class="w-full text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-[#005696] transition-colors leading-relaxed"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Objetivos del proyecto</label>
+                <textarea rows="2" placeholder="Describe los objetivos generales y específicos..." class="w-full text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-[#005696] transition-colors leading-relaxed"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 2: Equipo -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100" style="background:#f8fafc;">
+              <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:#005696;">2</div>
+              <p class="text-sm font-semibold text-slate-800">Integrantes del equipo</p>
+            </div>
+            <div class="px-5 py-4 space-y-2" id="team-members-list">
+              <div class="flex items-center gap-2">
+                <input type="text" placeholder="Nombre completo" value="Curator (Tú)" readonly class="flex-1 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none cursor-default"/>
+                <select class="text-xs font-semibold text-slate-500 border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:outline-none focus:border-[#005696]">
+                  <option>Líder</option><option>Tesorero</option><option>Secretario</option><option>Colaborador</option>
+                </select>
+                <div class="w-8 h-8 shrink-0"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" placeholder="Nombre completo del integrante" class="flex-1 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#005696] transition-colors"/>
+                <select class="text-xs font-semibold text-slate-500 border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#005696]">
+                  <option>Colaborador</option><option>Tesorero</option><option>Secretario</option>
+                </select>
+                <button onclick="removeMember(this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-400 hover:border-red-200 transition-all shrink-0">
+                  <span class="material-symbols-outlined" style="font-size:14px;">close</span>
+                </button>
+              </div>
+            </div>
+            <div class="px-5 pb-4">
+              <button onclick="addMember()" class="flex items-center gap-1.5 text-xs font-semibold text-[#005696] hover:underline">
+                <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
+                Agregar integrante
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 3: Documentos -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center gap-2 px-5 py-3.5 border-b border-slate-100" style="background:#f8fafc;">
+              <div class="w-5 h-5 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:#005696;">3</div>
+              <p class="text-sm font-semibold text-slate-800">Documentos adjuntos</p>
+            </div>
+            <div class="px-5 py-4 space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Propuesta técnica <span class="text-red-400">*</span></label>
+                <label class="flex items-center gap-3 border-2 border-dashed border-slate-200 rounded-xl px-4 py-3 cursor-pointer hover:border-[#005696] hover:bg-blue-50/30 transition-all group">
+                  <span class="material-symbols-outlined text-slate-400 group-hover:text-[#005696] transition-colors" style="font-size:20px;">upload_file</span>
+                  <div class="flex-1 min-w-0">
+                    <p id="pf-file-prop" class="text-sm font-semibold text-slate-600 group-hover:text-[#005696] transition-colors">Subir PDF</p>
+                    <p class="text-xs text-slate-400">Máximo 10 MB</p>
+                  </div>
+                  <input type="file" accept=".pdf" class="hidden" onchange="pfSetFile(this,'pf-file-prop')"/>
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Carta de presentación <span class="text-red-400">*</span></label>
+                <label class="flex items-center gap-3 border-2 border-dashed border-slate-200 rounded-xl px-4 py-3 cursor-pointer hover:border-[#005696] hover:bg-blue-50/30 transition-all group">
+                  <span class="material-symbols-outlined text-slate-400 group-hover:text-[#005696] transition-colors" style="font-size:20px;">description</span>
+                  <div class="flex-1 min-w-0">
+                    <p id="pf-file-carta" class="text-sm font-semibold text-slate-600 group-hover:text-[#005696] transition-colors">Subir PDF</p>
+                    <p class="text-xs text-slate-400">Máximo 5 MB</p>
+                  </div>
+                  <input type="file" accept=".pdf" class="hidden" onchange="pfSetFile(this,'pf-file-carta')"/>
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Adjunto adicional <span class="text-slate-300">(opcional)</span></label>
+                <label class="flex items-center gap-3 border-2 border-dashed border-slate-200 rounded-xl px-4 py-3 cursor-pointer hover:border-[#005696] hover:bg-blue-50/30 transition-all group">
+                  <span class="material-symbols-outlined text-slate-400 group-hover:text-[#005696] transition-colors" style="font-size:20px;">attach_file</span>
+                  <div class="flex-1 min-w-0">
+                    <p id="pf-file-extra" class="text-sm font-semibold text-slate-600 group-hover:text-[#005696] transition-colors">Subir archivo</p>
+                    <p class="text-xs text-slate-400">PDF, DOCX, XLSX · máx. 10 MB</p>
+                  </div>
+                  <input type="file" class="hidden" onchange="pfSetFile(this,'pf-file-extra')"/>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="flex gap-3 pb-6">
+            <button onclick="showSection('postulaciones')" class="px-6 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 transition-all border border-slate-200">Cancelar</button>
+            <button class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white hover:brightness-110 transition-all flex items-center justify-center gap-2" style="background:#005696;">
+              <span class="material-symbols-outlined" style="font-size:15px;">send</span>
+              Enviar postulación
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Columna derecha: contexto -->
+        <div class="w-72 shrink-0 space-y-4">
+
+          <!-- Requisitos -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center gap-2" style="background:#f8fafc;">
+              <span class="material-symbols-outlined" style="font-size:16px;color:#005696;">checklist</span>
+              <p class="text-sm font-semibold text-slate-800">Requisitos</p>
+            </div>
+            <div class="px-5 py-4 space-y-2.5" id="pf-reqs-list">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:15px;margin-top:1px;">check_circle</span>
+                <p class="text-xs text-slate-600">Equipo de 2 a 4 integrantes</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:15px;margin-top:1px;">check_circle</span>
+                <p class="text-xs text-slate-600">Carta de presentación firmada</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:15px;margin-top:1px;">check_circle</span>
+                <p class="text-xs text-slate-600">Propuesta técnica inicial (PDF)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado global de mis postulaciones -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between" style="background:#f8fafc;">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size:16px;color:#005696;">manage_search</span>
+                <p class="text-sm font-semibold text-slate-800">Mis postulaciones</p>
+              </div>
+              <span class="text-xs font-bold text-white px-2 py-0.5 rounded-full" style="background:#005696;">3</span>
+            </div>
+            <div class="divide-y divide-slate-50">
+              <div class="flex items-center justify-between px-5 py-3">
+                <p class="text-xs font-semibold text-slate-700 flex-1 min-w-0 truncate">Energía Renovable 2024</p>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ml-2" style="background:#fef3c7;color:#d97706;">Revisión</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <p class="text-xs font-semibold text-slate-700 flex-1 min-w-0 truncate">Salud Digital Perú</p>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ml-2" style="background:#d1fae5;color:#059669;">Aprobada</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <p class="text-xs font-semibold text-slate-700 flex-1 min-w-0 truncate">Robótica Educativa</p>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md shrink-0 ml-2" style="background:rgba(0,86,150,0.1);color:#005696;">Enviada</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div><!-- /section-postulacion-form -->
+
+  </div><!-- /scrollable body -->
+</div><!-- /main -->
+
+<!-- ══ Modal: Postular ══ -->
+<div id="postular-modal" class="fixed inset-0 z-[300] flex items-center justify-center opacity-0 pointer-events-none" style="background:rgba(15,23,42,.5);backdrop-filter:blur(8px);">
+  <div class="w-full bg-white rounded-2xl overflow-hidden mx-4 flex" style="max-width:900px;height:540px;">
+
+    <!-- Panel izquierdo: lista de convocatorias -->
+    <div class="w-64 shrink-0 border-r border-slate-100 flex flex-col bg-slate-50">
+      <div class="px-5 py-4 border-b border-slate-100">
+        <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Convocatorias</p>
+      </div>
+      <div class="flex-1 overflow-y-auto divide-y divide-slate-100">
+        <button onclick="selectConvocatoria(0)" id="conv-item-0" class="w-full text-left px-5 py-4 hover:bg-white transition-colors" style="background:white;border-left:3px solid #005696;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold leading-tight" style="color:#005696;">Energía Renovable 2024</p>
+              <p class="text-xs text-slate-400 mt-0.5">Cierre 20 Abr</p>
+            </div>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded" style="background:rgba(0,86,150,0.1);color:#005696;font-size:10px;">3</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Sostenibilidad</p>
+        </button>
+        <button onclick="selectConvocatoria(1)" id="conv-item-1" class="w-full text-left px-5 py-4 hover:bg-white transition-colors" style="border-left:3px solid transparent;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-slate-800 leading-tight">Salud Digital Perú</p>
+              <p class="text-xs text-slate-400 mt-0.5">Cierre 30 Abr</p>
+            </div>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded" style="background:#f1f5f9;color:#64748b;font-size:10px;">5</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Salud & Tech</p>
+        </button>
+        <button onclick="selectConvocatoria(2)" id="conv-item-2" class="w-full text-left px-5 py-4 hover:bg-white transition-colors" style="border-left:3px solid transparent;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-slate-800 leading-tight">Robótica Educativa</p>
+              <p class="text-xs text-slate-400 mt-0.5">Cierre 5 May</p>
+            </div>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded" style="background:#f1f5f9;color:#64748b;font-size:10px;">4</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Educación</p>
+        </button>
+        <button onclick="selectConvocatoria(3)" id="conv-item-3" class="w-full text-left px-5 py-4 hover:bg-white transition-colors" style="border-left:3px solid transparent;">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-slate-800 leading-tight">Agro Innovación</p>
+              <p class="text-xs text-slate-400 mt-0.5">Cierre 15 May</p>
+            </div>
+            <span class="text-xs font-bold px-1.5 py-0.5 rounded" style="background:#f1f5f9;color:#64748b;font-size:10px;">2</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Agrotecnología</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel derecho: detalle / formulario -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+      <!-- PANEL: Detalle de convocatoria -->
+      <div id="modal-detail" class="flex-1 flex flex-col overflow-hidden">
+        <!-- Hero imagen -->
+        <div class="relative shrink-0" style="height:200px;">
+          <img id="modal-img" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(0,0,0,0.1) 0%,rgba(0,0,0,0.65) 100%);"></div>
+          <div class="absolute bottom-0 left-0 right-0 px-7 pb-5">
+            <span class="text-xs font-semibold uppercase tracking-widest px-2.5 py-1 rounded-lg mb-2 inline-block" style="background:rgba(0,86,150,0.75);color:#fff;">Abierta</span>
+            <h2 id="modal-title" class="font-headline font-bold text-white leading-tight" style="font-size:1.5rem;">Energía Renovable 2024</h2>
+          </div>
+          <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center transition-all" style="background:rgba(0,0,0,0.35);">
+            <span class="material-symbols-outlined text-white" style="font-size:18px;">close</span>
+          </button>
+        </div>
+        <!-- Info -->
+        <div class="flex-1 overflow-y-auto px-7 py-5 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="material-symbols-outlined text-slate-400" style="font-size:13px;">category</span>
+              <span id="modal-area" class="text-xs font-semibold text-slate-600">Área: Sostenibilidad</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="material-symbols-outlined text-slate-400" style="font-size:13px;">calendar_today</span>
+              <span id="modal-cierre" class="text-xs font-semibold text-slate-600">Cierre: 20 Abr</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
+              <span class="material-symbols-outlined text-slate-400" style="font-size:13px;">group</span>
+              <span id="modal-slots" class="text-xs font-semibold text-slate-600">3 plazas disponibles</span>
+            </div>
+          </div>
+          <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed">Desarrolla soluciones tecnológicas orientadas a la generación y gestión de energías renovables. El proyecto busca equipos multidisciplinarios con experiencia en IoT, electrónica o software embebido.</p>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Requisitos</p>
+            <ul id="modal-reqs" class="space-y-1.5">
+              <li class="flex items-start gap-2 text-sm text-slate-600"><span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:14px;margin-top:2px;">check_circle</span>Equipo de 2 a 4 integrantes</li>
+              <li class="flex items-start gap-2 text-sm text-slate-600"><span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:14px;margin-top:2px;">check_circle</span>Carta de presentación firmada</li>
+              <li class="flex items-start gap-2 text-sm text-slate-600"><span class="material-symbols-outlined text-[#005696] shrink-0" style="font-size:14px;margin-top:2px;">check_circle</span>Propuesta técnica inicial (PDF)</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Acciones -->
+        <div class="shrink-0 px-7 py-4 border-t border-slate-100 flex items-center gap-3">
+          <button id="modal-star-btn" onclick="toggleStar()" title="Guardar" class="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-400 hover:border-amber-400 hover:text-amber-400 transition-all shrink-0">
+            <span id="modal-star-icon" class="material-symbols-outlined" style="font-size:20px;">star</span>
+          </button>
+          <button onclick="openPostularForm()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 hover:brightness-110 transition-all" style="background:#005696;">
+            <span class="material-symbols-outlined" style="font-size:16px;">send</span>
+            Postular a este proyecto
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL: Formulario de postulación -->
+      <div id="modal-form" class="flex-1 flex flex-col overflow-hidden" style="display:none;">
+        <div class="shrink-0 px-7 pt-5 pb-3 border-b border-slate-100 flex items-center gap-3">
+          <button onclick="backToDetail()" class="text-slate-400 hover:text-[#005696] transition-colors">
+            <span class="material-symbols-outlined" style="font-size:20px;">arrow_back</span>
+          </button>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Postulación</p>
+            <h3 id="form-project-name" class="font-headline font-semibold text-slate-900 text-base leading-tight truncate">Energía Renovable 2024</h3>
+          </div>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 transition-colors">
+            <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+          </button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-7 py-5 space-y-4">
+          <!-- Motivación -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Carta de motivación</label>
+            <textarea rows="4" placeholder="Explica por qué tu equipo es el indicado para este proyecto..." class="w-full text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-[#005696] transition-colors leading-relaxed"></textarea>
+          </div>
+          <!-- Integrantes -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Integrantes del equipo</label>
+            <input type="text" placeholder="Nombres completos separados por coma" class="w-full text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#005696] transition-colors"/>
+          </div>
+          <!-- Adjunto: propuesta -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Propuesta técnica <span class="text-red-400">*</span></label>
+            <label class="flex items-center gap-3 border-2 border-dashed border-slate-200 rounded-xl px-4 py-3 cursor-pointer hover:border-[#005696] hover:bg-blue-50/30 transition-all group">
+              <span class="material-symbols-outlined text-slate-400 group-hover:text-[#005696] transition-colors" style="font-size:22px;">upload_file</span>
+              <div class="flex-1 min-w-0">
+                <p id="file-prop-name" class="text-sm font-semibold text-slate-600 group-hover:text-[#005696] transition-colors">Subir archivo PDF</p>
+                <p class="text-xs text-slate-400">Máximo 10 MB</p>
+              </div>
+              <input type="file" accept=".pdf" class="hidden" onchange="setFileName(this,'file-prop-name')"/>
+            </label>
+          </div>
+          <!-- Adjunto: carta -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">Carta de presentación <span class="text-red-400">*</span></label>
+            <label class="flex items-center gap-3 border-2 border-dashed border-slate-200 rounded-xl px-4 py-3 cursor-pointer hover:border-[#005696] hover:bg-blue-50/30 transition-all group">
+              <span class="material-symbols-outlined text-slate-400 group-hover:text-[#005696] transition-colors" style="font-size:22px;">description</span>
+              <div class="flex-1 min-w-0">
+                <p id="file-carta-name" class="text-sm font-semibold text-slate-600 group-hover:text-[#005696] transition-colors">Subir archivo PDF</p>
+                <p class="text-xs text-slate-400">Máximo 5 MB</p>
+              </div>
+              <input type="file" accept=".pdf" class="hidden" onchange="setFileName(this,'file-carta-name')"/>
+            </label>
+          </div>
+        </div>
+        <!-- Submit -->
+        <div class="shrink-0 px-7 py-4 border-t border-slate-100 flex gap-3">
+          <button onclick="backToDetail()" class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-500 hover:bg-slate-100 transition-all border border-slate-200">Cancelar</button>
+          <button class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white hover:brightness-110 transition-all flex items-center justify-center gap-2" style="background:#005696;">
+            <span class="material-symbols-outlined" style="font-size:15px;">check_circle</span>
+            Enviar postulación
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const projects = {
+    ecotech: {
+      name: 'EcoTech 2024', meta: 'Innovación Sostenible · Tecsup',
+      image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=80',
+      badgeHTML: '<span class="badge badge-active">● Activo</span>', progress: 60
+    },
+    smartcampus: {
+      name: 'SmartCampus IA', meta: 'Transformación Digital · Tecsup',
+      image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&q=80',
+      badgeHTML: '<span class="badge badge-review">● En revisión</span>', progress: 85
+    },
+    agrobot: {
+      name: 'AgroBot Perú', meta: 'Agrotecnología 2023 · Tecsup',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80',
+      badgeHTML: '<span class="badge badge-completed">● Finalizado</span>', progress: 100
+    }
+  };
+
+  // ── Canvas detail view ──
+  function showDetail(projectId) {
+    const p = projects[projectId];
+    document.getElementById('detail-image').src = p.image;
+    document.getElementById('detail-title').textContent = p.name;
+    document.getElementById('detail-meta').textContent = p.meta;
+    document.getElementById('detail-badge-wrap').innerHTML = p.badgeHTML;
+    document.getElementById('detail-progress-bar').style.width = p.progress + '%';
+    document.getElementById('detail-progress-pct').textContent = p.progress + '%';
+
+    const gv = document.getElementById('grid-view');
+    const dv = document.getElementById('detail-view');
+    document.getElementById('entregable-view').style.display = 'none';
+    gsap.to(gv, { opacity: 0, x: -20, duration: 0.2, ease: 'power2.in', onComplete() {
+      gv.style.display = 'none';
+      gsap.set(gv, { opacity: 1, x: 0 });
+      dv.style.display = '';
+      dv.closest('.overflow-y-auto').scrollTop = 0;
+      gsap.from(dv, { opacity: 0, x: 28, duration: 0.32, ease: 'power2.out' });
+    }});
+  }
+
+  function showGrid() {
+    const gv = document.getElementById('grid-view');
+    const dv = document.getElementById('detail-view');
+    gsap.to(dv, { opacity: 0, x: 20, duration: 0.2, ease: 'power2.in', onComplete() {
+      dv.style.display = 'none';
+      gsap.set(dv, { opacity: 1, x: 0 });
+      gv.style.display = '';
+      gsap.from(gv, { opacity: 0, x: -20, duration: 0.3, ease: 'power2.out' });
+      gsap.from('#projects-grid .project-card', { opacity: 0, y: 14, stagger: 0.07, duration: 0.4, ease: 'power2.out' });
+    }});
+  }
+
+  // ── View toggle ──
+  function setView(view) {
+    ['grid','list','upcoming'].forEach(v => {
+      document.getElementById('view-' + v).style.display = v === view ? '' : 'none';
+      const btn = document.getElementById('btn-view-' + v);
+      btn.classList.toggle('active-view', v === view);
+      btn.classList.toggle('text-slate-400', v !== view);
+    });
+  }
+
+  // ── Postular modal ──
+  const convocatorias = [
+    {
+      title: 'Energía Renovable 2024', area: 'Área: Sostenibilidad', cierre: 'Cierre: 20 Abr', slots: '3 plazas disponibles',
+      image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80',
+      desc: 'Desarrolla soluciones tecnológicas orientadas a la generación y gestión de energías renovables. El proyecto busca equipos multidisciplinarios con experiencia en IoT, electrónica o software embebido.',
+    },
+    {
+      title: 'Salud Digital Perú', area: 'Área: Salud & Tech', cierre: 'Cierre: 30 Abr', slots: '5 plazas disponibles',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80',
+      desc: 'Crea herramientas digitales para mejorar el acceso y la calidad de los servicios de salud en zonas urbanas y rurales del Perú. Buscamos soluciones escalables con impacto social medible.',
+    },
+    {
+      title: 'Robótica Educativa', area: 'Área: Educación', cierre: 'Cierre: 5 May', slots: '4 plazas disponibles',
+      image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80',
+      desc: 'Diseña plataformas y dispositivos robóticos que faciliten el aprendizaje STEM en colegios. El proyecto prioriza soluciones de bajo costo y alta reproducibilidad para escuelas públicas.',
+    },
+    {
+      title: 'Agro Innovación', area: 'Área: Agrotecnología', cierre: 'Cierre: 15 May', slots: '2 plazas disponibles',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=900&q=80',
+      desc: 'Desarrolla tecnología aplicada al sector agrícola: monitoreo de cultivos, automatización de riego o análisis de suelos mediante sensores e inteligencia artificial.',
+    }
+  ];
+
+  let activeConv = 0;
+  let starredConvs = new Set();
+
+  function openModal() {
+    const m = document.getElementById('postular-modal');
+    m.style.pointerEvents = 'auto';
+    selectConvocatoria(0);
+    document.getElementById('modal-detail').style.display = '';
+    document.getElementById('modal-form').style.display = 'none';
+    gsap.to(m, { opacity: 1, duration: 0.2, ease: 'power2.out' });
+    gsap.fromTo(m.querySelector('div'), { scale: 0.96, y: 12 }, { scale: 1, y: 0, duration: 0.28, ease: 'back.out(1.5)' });
+  }
+
+  function closeModal() {
+    const m = document.getElementById('postular-modal');
+    gsap.to(m, { opacity: 0, duration: 0.18, ease: 'power2.in',
+      onComplete() { m.style.pointerEvents = 'none'; }
+    });
+  }
+
+  function selectConvocatoria(idx) {
+    activeConv = idx;
+    const c = convocatorias[idx];
+    // Update detail panel
+    document.getElementById('modal-img').src = c.image;
+    document.getElementById('modal-title').textContent = c.title;
+    document.getElementById('modal-area').textContent = c.area;
+    document.getElementById('modal-cierre').textContent = c.cierre;
+    document.getElementById('modal-slots').textContent = c.slots;
+    document.getElementById('modal-desc').textContent = c.desc;
+    // Update star icon
+    const starred = starredConvs.has(idx);
+    const starIcon = document.getElementById('modal-star-icon');
+    const starBtn = document.getElementById('modal-star-btn');
+    starIcon.style.fontVariationSettings = starred ? "'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24" : "'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24";
+    starBtn.style.color = starred ? '#f59e0b' : '';
+    starBtn.style.borderColor = starred ? '#fbbf24' : '';
+    // Switch back to detail view if on form
+    document.getElementById('modal-detail').style.display = '';
+    document.getElementById('modal-form').style.display = 'none';
+    // Highlight active item in list
+    for (let i = 0; i < convocatorias.length; i++) {
+      const item = document.getElementById('conv-item-' + i);
+      if (i === idx) {
+        item.style.background = 'white';
+        item.style.borderLeft = '3px solid #005696';
+        item.querySelector('p').style.color = '#005696';
+      } else {
+        item.style.background = '';
+        item.style.borderLeft = '3px solid transparent';
+        item.querySelector('p').style.color = '';
+      }
+    }
+  }
+
+  function toggleStar() {
+    if (starredConvs.has(activeConv)) starredConvs.delete(activeConv);
+    else starredConvs.add(activeConv);
+    selectConvocatoria(activeConv);
+  }
+
+  function openPostularForm() {
+    document.getElementById('form-project-name').textContent = convocatorias[activeConv].title;
+    const detail = document.getElementById('modal-detail');
+    const form   = document.getElementById('modal-form');
+    gsap.to(detail, { opacity: 0, x: -16, duration: 0.18, ease: 'power2.in', onComplete() {
+      detail.style.display = 'none';
+      gsap.set(detail, { opacity: 1, x: 0 });
+      form.style.display = '';
+      gsap.from(form, { opacity: 0, x: 20, duration: 0.25, ease: 'power2.out' });
+    }});
+  }
+
+  function backToDetail() {
+    const detail = document.getElementById('modal-detail');
+    const form   = document.getElementById('modal-form');
+    gsap.to(form, { opacity: 0, x: 16, duration: 0.18, ease: 'power2.in', onComplete() {
+      form.style.display = 'none';
+      gsap.set(form, { opacity: 1, x: 0 });
+      detail.style.display = '';
+      gsap.from(detail, { opacity: 0, x: -16, duration: 0.25, ease: 'power2.out' });
+    }});
+  }
+
+  function setFileName(input, labelId) {
+    const label = document.getElementById(labelId);
+    if (input.files && input.files[0]) {
+      label.textContent = input.files[0].name;
+      label.style.color = '#005696';
+    }
+  }
+
+  // ── Entregables: navegación estilo Canvas ──
+  const entregablesData = {
+    diag: {
+      title: 'Diagnóstico inicial',
+      type: 'submitted',
+      due: '12 de mar a las 23:59',
+      available: '1 de mar en 0:00 — 12 de mar en 23:59',
+      blockedDate: '12 de mar en 23:59',
+      submittedDate: '12 de mar en 18:45',
+      fileName: 'Diagnóstico_inicial.pdf',
+      description: 'El diagnóstico inicial debe identificar el problema, el contexto del proyecto y la justificación. Debe estar firmado por el líder del equipo.',
+      instructions: [
+        'Identificar el problema a resolver.',
+        'Describir el contexto y antecedentes.',
+        'Justificar la relevancia del proyecto.',
+        'Firmar el documento como líder del equipo.',
+        'Subir el documento al sistema.'
+      ],
+      highlightStep: null,
+      comments: 'No hay comentarios'
+    },
+    proto: {
+      title: 'Prototipo funcional v1',
+      type: 'submitted',
+      due: '28 de mar a las 23:59',
+      available: '14 de mar en 0:00 — 28 de mar en 23:59',
+      blockedDate: '28 de mar en 23:59',
+      submittedDate: '28 de mar en 20:10',
+      fileName: 'Prototipo_v1_doc.pdf',
+      description: 'El prototipo funcional debe demostrar las funcionalidades core del sistema. Incluir capturas, diagrama de flujo y evidencia de pruebas.',
+      instructions: [
+        'Desarrollar las funcionalidades principales.',
+        'Documentar el flujo de usuario.',
+        'Incluir capturas de pantalla del sistema.',
+        'Realizar pruebas básicas y documentar resultados.',
+        'Subir el documento al sistema.'
+      ],
+      highlightStep: null,
+      comments: 'No hay comentarios'
+    },
+    demo: {
+      title: 'Screenshots de demo',
+      type: 'submitted',
+      due: '30 de mar a las 23:59',
+      available: '28 de mar en 0:00 — 30 de mar en 23:59',
+      blockedDate: '30 de mar en 23:59',
+      submittedDate: '30 de mar en 15:22',
+      fileName: 'Demo_screenshots.zip',
+      description: 'Capturas de pantalla completas del sistema funcionando. Deben mostrar todos los módulos entregados hasta la fecha.',
+      instructions: [
+        'Tomar capturas de cada módulo del sistema.',
+        'Nombrar los archivos con el formato: modulo_pantalla.png.',
+        'Comprimir todos los archivos en un ZIP.',
+        'Subir el archivo comprimido al sistema.'
+      ],
+      highlightStep: null,
+      comments: 'No hay comentarios'
+    },
+    informe: {
+      title: 'Informe técnico — Etapa 2',
+      type: 'pending',
+      due: '9 de abr a las 23:59',
+      available: '1 de abr en 0:00 — 9 de abr en 23:59',
+      description: 'El informe técnico de la Etapa 2 debe documentar el avance del sistema, la metodología empleada y los resultados obtenidos hasta la fecha. Debe ser firmado por el asesor y aprobado por el jefe de departamento.',
+      instructions: [
+        'Documentar el avance técnico del sistema.',
+        'Describir la metodología empleada.',
+        'Incluir resultados y métricas obtenidas.',
+        'Firmar el documento por el asesor.',
+        'Subir el documento al sistema.'
+      ],
+      highlightStep: 3,
+      comments: 'No hay comentarios'
+    }
+  };
+
+  function openEntregable(id) {
+    const data = entregablesData[id];
+    const dv  = document.getElementById('detail-view');
+    const ev  = document.getElementById('entregable-view');
+
+    // Populate Canvas view
+    document.getElementById('ev-title').textContent = data.title;
+    document.getElementById('ev-due').textContent = data.due;
+    document.getElementById('ev-available').textContent = data.available;
+    document.getElementById('ev-description').textContent = data.description;
+
+    // Accent bar: blue for submitted, amber for pending
+    document.getElementById('ev-accent-bar').style.background = data.type === 'submitted'
+      ? 'linear-gradient(90deg,#005696,#3b82f6)'
+      : 'linear-gradient(90deg,#d97706,#fbbf24)';
+
+    // Instructions list
+    const ol = document.getElementById('ev-instructions');
+    ol.innerHTML = data.instructions.map((step, i) => {
+      const isHighlight = data.highlightStep === i;
+      return `<li class="flex items-start gap-3">
+        <span class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5 ${isHighlight ? '' : 'bg-slate-100 text-slate-500'}" style="${isHighlight ? 'background:#fef3c7;color:#d97706;' : ''}">${i+1}</span>
+        <span class="text-sm text-slate-600 leading-relaxed${isHighlight ? ' font-semibold text-slate-800' : ''}">${step}${isHighlight ? ' <span style="display:inline-block;background:#fef9c3;border:1px solid #fde68a;border-radius:4px;padding:0 6px;font-size:10px;color:#b45309;font-weight:600;vertical-align:middle;margin-left:4px;">Requerido</span>' : ''}</span>
+      </li>`;
+    }).join('');
+
+    if (data.type === 'submitted') {
+      document.getElementById('ev-status-submitted').style.display = '';
+      document.getElementById('ev-status-pending').style.display = 'none';
+      document.getElementById('ev-submitted-date').textContent = data.submittedDate;
+      document.getElementById('ev-download-name').textContent = data.fileName;
+      document.getElementById('ev-blocked-msg').style.display = '';
+      document.getElementById('ev-blocked-text').textContent = 'Esta tarea fue cerrada el ' + data.blockedDate;
+      document.getElementById('ev-comments').textContent = data.comments || 'No hay comentarios';
+    } else {
+      document.getElementById('ev-status-submitted').style.display = 'none';
+      document.getElementById('ev-status-pending').style.display = '';
+      document.getElementById('ev-pending-deadline').textContent = data.due;
+      document.getElementById('ev-blocked-msg').style.display = 'none';
+    }
+
+    // Scroll top
+    ev.closest('.overflow-y-auto').scrollTop = 0;
+
+    gsap.to(dv, { opacity: 0, x: -16, duration: 0.18, ease: 'power2.in', onComplete() {
+      dv.style.display = 'none';
+      gsap.set(dv, { opacity: 1, x: 0 });
+      ev.style.display = '';
+      gsap.from(ev, { opacity: 0, x: 20, duration: 0.28, ease: 'power2.out' });
+    }});
+  }
+
+  function closeEntregable() {
+    const dv = document.getElementById('detail-view');
+    const ev = document.getElementById('entregable-view');
+    gsap.to(ev, { opacity: 0, x: 16, duration: 0.18, ease: 'power2.in', onComplete() {
+      ev.style.display = 'none';
+      gsap.set(ev, { opacity: 1, x: 0 });
+      dv.style.display = '';
+      gsap.from(dv, { opacity: 0, x: -16, duration: 0.28, ease: 'power2.out' });
+    }});
+  }
+
+  // ── Entrance animation ──
+  gsap.from('.project-card', { opacity: 0, y: 18, stagger: 0.08, duration: 0.5, ease: 'power2.out', delay: 0.1 });
+</script>
+<script>
+  // ── Tablón de convocatorias ──
+  const dbConvocatorias = [
+    { title: 'Energía Renovable 2024', area: 'Sostenibilidad', cierre: 'Cierre 20 Abr', slots: '3 plazas',
+      image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80' },
+    { title: 'Salud Digital Perú', area: 'Salud & Tech', cierre: 'Cierre 30 Abr', slots: '5 plazas',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80' },
+    { title: 'Robótica Educativa', area: 'Educación', cierre: 'Cierre 5 May', slots: '4 plazas',
+      image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=700&q=80' },
+    { title: 'Agro Innovación', area: 'Agrotecnología', cierre: 'Cierre 15 May', slots: '2 plazas',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=700&q=80' }
+  ];
+
+  const dbStarred = new Set();
+
+  function toggleStar(idx, btn) {
+    if (dbStarred.has(idx)) { dbStarred.delete(idx); }
+    else { dbStarred.add(idx); }
+    const starred = dbStarred.has(idx);
+    const icon = btn.querySelector('.material-symbols-outlined');
+    icon.style.fontVariationSettings = starred ? "'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24" : "'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24";
+    btn.style.color = starred ? '#f59e0b' : '';
+    btn.style.borderColor = starred ? '#fbbf24' : '';
+  }
+
+  function setFilter(btn) {
+    document.querySelectorAll('.conv-filter').forEach(b => {
+      b.classList.remove('active');
+      b.style.background = '';
+      b.style.color = '';
+    });
+    btn.classList.add('active');
+    btn.style.background = 'rgba(0,86,150,0.1)';
+    btn.style.color = '#005696';
+  }
+  // Init first filter
+  document.addEventListener('DOMContentLoaded', () => {
+    const first = document.querySelector('.conv-filter');
+    if (first) { first.style.background = 'rgba(0,86,150,0.1)'; first.style.color = '#005696'; }
+  });
+
+  function openPostulacionForm(idx) {
+    const c = dbConvocatorias[idx];
+    document.getElementById('pf-conv-name').textContent = c.title;
+    document.getElementById('pf-conv-title').textContent = c.title;
+    document.getElementById('pf-conv-img').src = c.image;
+    document.getElementById('pf-conv-area').textContent = c.area;
+    document.getElementById('pf-conv-cierre').textContent = c.cierre;
+    document.getElementById('pf-conv-slots').textContent = c.slots;
+    showSection('postulacion-form');
+  }
+
+  // ── Formulario: agregar/quitar integrantes ──
+  function addMember() {
+    const list = document.getElementById('team-members-list');
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-2';
+    row.innerHTML = `
+      <input type="text" placeholder="Nombre completo del integrante" class="flex-1 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#005696] transition-colors"/>
+      <select class="text-xs font-semibold text-slate-500 border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#005696]">
+        <option>Colaborador</option><option>Tesorero</option><option>Secretario</option>
+      </select>
+      <button onclick="removeMember(this)" class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:text-red-400 hover:border-red-200 transition-all shrink-0">
+        <span class="material-symbols-outlined" style="font-size:14px;">close</span>
+      </button>`;
+    list.appendChild(row);
+    gsap.from(row, { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' });
+  }
+
+  function removeMember(btn) {
+    const row = btn.closest('.flex');
+    gsap.to(row, { opacity: 0, height: 0, duration: 0.15, ease: 'power2.in', onComplete() { row.remove(); } });
+  }
+
+  function pfSetFile(input, labelId) {
+    const el = document.getElementById(labelId);
+    if (input.files && input.files[0]) {
+      el.textContent = input.files[0].name;
+      el.style.color = '#005696';
+    }
+  }
+
+
+
+  let activeSection = 'postulaciones';
+  function showSection(name) {
+    if (name === activeSection) return;
+    const current = document.getElementById('section-' + activeSection);
+    const next    = document.getElementById('section-' + name);
+    if (!current || !next) return;
+    current.style.display = 'none';
+    activeSection = name;
+    next.style.display = 'block';
+  }
+
+</script>
+</body>
+</html>
