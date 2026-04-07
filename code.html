@@ -339,92 +339,100 @@
         <div class="flex-[3] min-w-0 border-r border-[#005696] pr-8 divide-y divide-slate-100 flex flex-col">
           
           <!-- Proyecto activo -->
-          <div class="p-5">
-            <div class="flex items-start justify-between mb-3">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-0.5">Proyecto activo</p>
-                <h2 class="font-headline font-semibold text-slate-900 text-base">EcoTech 2024</h2>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg" style="background:#d1fae5;color:#059669;">Etapa 2</span>
-            </div>
-            <div class="mb-3">
-              <div class="flex items-center justify-between mb-1.5">
-                <p class="text-xs font-medium text-slate-500">Prototipado · <span class="font-semibold text-slate-700">60% completado</span></p>
-                <p class="text-xs font-bold text-[#005696]">60%</p>
-              </div>
-              <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full rounded-full" style="width:60%;background:linear-gradient(90deg,#005696,#3b82f6);"></div>
-              </div>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-1">
-              <div class="flex items-center gap-2">
-                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&q=80" class="w-7 h-7 rounded-full object-cover"/>
+          <!-- Proyecto activo -->
+          <div class="p-5 relative" style="perspective:1000px;" id="project-card-container">
+            <div id="project-content-wrapper" class="w-full relative transform-style-3d bg-white rounded-xl">
+              <div class="flex items-start justify-between mb-3">
                 <div>
-                  <p class="text-xs font-semibold text-slate-800">Dr. José Ramírez</p>
-                  <div class="flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <p class="text-xs text-slate-400">En línea · Mentor</p>
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">Proyecto activo</p>
+                    <button onclick="swapProject()" class="text-slate-400 hover:text-[#005696] transition-colors p-0.5 rounded flex items-center justify-center bg-slate-50 hover:bg-blue-50 border border-slate-100" title="Cambiar proyecto">
+                      <span class="material-symbols-outlined" style="font-size:14px;">swap_horiz</span>
+                    </button>
                   </div>
+                  <h2 id="proj-title" class="font-headline font-semibold text-slate-900 text-base">EcoTech 2024</h2>
+                </div>
+                <span id="proj-stage" class="text-xs font-semibold px-2.5 py-1 rounded-lg" style="background:#d1fae5;color:#059669;">Etapa 2</span>
+              </div>
+              <div class="mb-3">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-medium text-slate-500"><span id="proj-stage-name">Prototipado</span> · <span id="proj-progress-text" class="font-semibold text-slate-700">60% completado</span></p>
+                  <p id="proj-progress-num" class="text-xs font-bold text-[#005696]">60%</p>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="proj-progress-bar" class="h-full rounded-full transition-all duration-700" style="width:60%;background:linear-gradient(90deg,#005696,#3b82f6);"></div>
                 </div>
               </div>
-              <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#005696] border transition-all hover:bg-blue-50" style="border-color:rgba(0,86,150,0.2);">
-                <span class="material-symbols-outlined" style="font-size:13px;">chat</span>Chat rápido
-              </button>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100 mt-1">
+                <div class="flex items-center gap-2">
+                  <img id="proj-mentor-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&q=80" class="w-7 h-7 rounded-full object-cover"/>
+                  <div>
+                    <p id="proj-mentor-name" class="text-xs font-semibold text-slate-800">Dr. José Ramírez</p>
+                    <div class="flex items-center gap-1">
+                      <span id="proj-mentor-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <p id="proj-mentor-status" class="text-xs text-slate-400">En línea · Mentor</p>
+                    </div>
+                  </div>
+                </div>
+                <a id="btn-open-project" href="mis-proyectos.html?p=ecotech#entregables-section" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#005696] border transition-all hover:bg-blue-50" style="border-color:rgba(0,86,150,0.2);">
+                  Abrir proyecto <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          <!-- Timeline interactivo -->
+          <!-- Próximas convocatorias a cerrar -->
           <div class="p-5">
-            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">Cronograma de hitos — EcoTech 2024</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">Próximas convocatorias a cerrar</p>
             <div class="flex items-start">
-              <!-- Hito 1: aprobado -->
-              <div class="flex flex-col items-center gap-1.5 flex-1">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#059669;">
-                  <span class="material-symbols-outlined text-white" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">check</span>
+              <!-- Convocatoria 1: Cierra Hoy -->
+              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-red-500 bg-red-50">
+                  <span class="material-symbols-outlined text-red-500" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">error</span>
                 </div>
-                <p class="text-xs font-semibold text-slate-700 text-center leading-tight">Diagnóstico</p>
-                <p class="text-xs text-slate-400 text-center">12 Mar</p>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md" style="background:#d1fae5;color:#059669;">Aprobado</span>
+                <p class="text-xs font-semibold text-red-600 text-center leading-tight">Agrotech</p>
+                <p class="text-xs text-red-500 font-bold text-center">Hoy</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-red-100 text-red-600">Cierra hoy</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:1px;background:#059669;margin-top:15px;"></div>
-              <!-- Hito 2: aprobado -->
-              <div class="flex flex-col items-center gap-1.5 flex-1">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#059669;">
-                  <span class="material-symbols-outlined text-white" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">check</span>
+              <div class="shrink-0 self-start" style="width:20px;height:2px;background:linear-gradient(90deg,#ef4444,#f59e0b);margin-top:15px;border-radius:2px;"></div>
+              <!-- Convocatoria 2: Cierra pronto -->
+              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-amber-500 bg-amber-50">
+                  <span class="material-symbols-outlined text-amber-500" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 600,'GRAD' 0,'opsz' 24;">schedule</span>
                 </div>
-                <p class="text-xs font-semibold text-slate-700 text-center leading-tight">Prototipo</p>
-                <p class="text-xs text-slate-400 text-center">28 Mar</p>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md" style="background:#d1fae5;color:#059669;">Aprobado</span>
+                <p class="text-xs font-semibold text-slate-800 text-center leading-tight">Renovables</p>
+                <p class="text-xs text-slate-500 font-medium text-center">9 Abr</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-700">En 2 días</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:1px;background:linear-gradient(90deg,#059669,#d97706);margin-top:15px;"></div>
-              <!-- Hito 3: en revisión -->
-              <div class="flex flex-col items-center gap-1.5 flex-1">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2" style="background:#fef3c7;border-color:#d97706;">
-                  <span class="material-symbols-outlined" style="font-size:14px;color:#d97706;">pending</span>
+              <div class="shrink-0 self-start" style="width:20px;height:2px;background:linear-gradient(90deg,#f59e0b,#005696);margin-top:15px;border-radius:2px;"></div>
+              <!-- Convocatoria 3: Abierta -->
+              <div class="flex flex-col items-center gap-1.5 flex-1 cursor-pointer hover:scale-105 transition-transform">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 border-[#005696] bg-blue-50">
+                  <span class="material-symbols-outlined text-[#005696]" style="font-size:14px;">campaign</span>
                 </div>
-                <p class="text-xs font-semibold text-amber-700 text-center leading-tight">Informe tec.</p>
-                <p class="text-xs text-amber-500 text-center font-semibold">9 Abr</p>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md" style="background:#fef3c7;color:#d97706;">En revisión</span>
+                <p class="text-xs font-semibold text-slate-700 text-center leading-tight">EdTech Sur</p>
+                <p class="text-xs text-slate-400 text-center">15 Abr</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-[#005696]">Abierta</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:1px;background:rgba(148,163,184,0.4);margin-top:15px;"></div>
-              <!-- Hito 4: bloqueado -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-50">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center border border-slate-200 bg-slate-50">
-                  <span class="material-symbols-outlined text-slate-400" style="font-size:14px;">lock</span>
+              <div class="shrink-0 self-start" style="width:20px;height:2px;background:rgba(148,163,184,0.3);margin-top:15px;border-radius:2px;"></div>
+              <!-- Convocatoria 4: Abierta -->
+              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-60 cursor-pointer hover:opacity-100 transition-all">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center border border-slate-300 bg-slate-50">
+                  <span class="material-symbols-outlined text-slate-400" style="font-size:14px;">campaign</span>
                 </div>
-                <p class="text-xs font-medium text-slate-400 text-center leading-tight">Demo final</p>
+                <p class="text-xs font-medium text-slate-500 text-center leading-tight">MedTech</p>
                 <p class="text-xs text-slate-400 text-center">25 Abr</p>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-400">Bloqueado</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">Abierta</span>
               </div>
-              <div class="shrink-0 self-start" style="width:20px;height:1px;background:rgba(148,163,184,0.3);margin-top:15px;"></div>
-              <!-- Hito 5: bloqueado -->
-              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-40">
+              <div class="shrink-0 self-start" style="width:20px;height:2px;background:rgba(148,163,184,0.2);margin-top:15px;border-radius:2px;"></div>
+              <!-- Convocatoria 5: Próximamente -->
+              <div class="flex flex-col items-center gap-1.5 flex-1 opacity-40 cursor-pointer hover:opacity-100 transition-all">
                 <div class="w-8 h-8 rounded-full flex items-center justify-center border border-slate-200 bg-slate-50">
-                  <span class="material-symbols-outlined text-slate-400" style="font-size:14px;">emoji_events</span>
+                  <span class="material-symbols-outlined text-slate-300" style="font-size:14px;">event_upcoming</span>
                 </div>
-                <p class="text-xs font-medium text-slate-400 text-center leading-tight">Cierre</p>
+                <p class="text-xs font-medium text-slate-400 text-center leading-tight">BioTech</p>
                 <p class="text-xs text-slate-400 text-center">5 May</p>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-400">Bloqueado</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-50 text-slate-400 border border-slate-100">Futura</span>
               </div>
             </div>
           </div>
@@ -1507,5 +1515,120 @@
 
   init();
 })();
+</script>
+<script>
+  // Project swap logic
+  const projectsData = [
+    {
+      id: "ecotech",
+      title: "EcoTech 2024",
+      stage: "Etapa 2",
+      stageColor: "#d1fae5",
+      stageTextColor: "#059669",
+      stageName: "Prototipado",
+      progressText: "60% completado",
+      progressNum: "60%",
+      progressWidth: "60%",
+      progressGradient: "linear-gradient(90deg,#005696,#3b82f6)",
+      mentorName: "Dr. José Ramírez",
+    },
+    {
+      id: "smartcampus",
+      title: "SmartCampus IA",
+      stage: "Etapa 3",
+      stageColor: "#fef3c7",
+      stageTextColor: "#d97706",
+      stageName: "Validación",
+      progressText: "85% completado",
+      progressNum: "85%",
+      progressWidth: "85%",
+      progressGradient: "linear-gradient(90deg,#f59e0b,#d97706)",
+      mentorName: "Ing. Laura Vega",
+    },
+    {
+      id: "agrobot",
+      title: "AgroBot Perú",
+      stage: "Finalizado",
+      stageColor: "#eff6ff",
+      stageTextColor: "#005696",
+      stageName: "Cierre y presentación",
+      progressText: "100% completado",
+      progressNum: "100%",
+      progressWidth: "100%",
+      progressGradient: "linear-gradient(90deg,#93c5fd,#3b82f6)",
+      mentorName: "Dra. Ana Torres",
+    }
+  ];
+
+  let currentProjectIdx = 0;
+  let isSwapping = false;
+
+  function swapProject() {
+    if (isSwapping) return;
+    isSwapping = true;
+
+    const wrapper = document.getElementById('project-content-wrapper');
+    currentProjectIdx = (currentProjectIdx + 1) % projectsData.length;
+    const nextData = projectsData[currentProjectIdx];
+
+    const tl = gsap.timeline({
+      onComplete: () => { isSwapping = false; }
+    });
+
+    // Phase 1: Slide back
+    tl.to(wrapper, {
+      duration: 0.35,
+      y: -20,
+      z: -100,
+      opacity: 0,
+      scale: 0.95,
+      rotationX: 5,
+      ease: "power2.in",
+      onComplete: () => {
+        // Update DOM
+        document.getElementById('proj-title').innerText = nextData.title;
+        
+        const stagePill = document.getElementById('proj-stage');
+        stagePill.innerText = nextData.stage;
+        stagePill.style.background = nextData.stageColor;
+        stagePill.style.color = nextData.stageTextColor;
+
+        document.getElementById('proj-stage-name').innerText = nextData.stageName;
+        document.getElementById('proj-progress-text').innerText = nextData.progressText;
+        document.getElementById('proj-progress-num').innerText = nextData.progressNum;
+        
+        const bar = document.getElementById('proj-progress-bar');
+        bar.style.width = nextData.progressWidth;
+        bar.style.background = nextData.progressGradient;
+
+        document.getElementById('proj-mentor-name').innerText = nextData.mentorName;
+        document.getElementById('proj-mentor-dot').style.background = (currentProjectIdx === 1) ? '#94a3b8' : '#34d399'; // subtle dot change
+        document.getElementById('proj-mentor-status').innerText = (currentProjectIdx === 1) ? 'Ausente · Mentor' : 'En línea · Mentor';
+        
+        // Update href dynamically
+        document.getElementById('btn-open-project').href = 'mis-proyectos.html?p=' + nextData.id + '#entregables-section';
+      }
+    });
+
+    // Phase 2: Slide in from front
+    tl.fromTo(wrapper, 
+      {
+        y: 20,
+        z: 0,
+        opacity: 0,
+        scale: 0.95,
+        rotationX: -5
+      },
+      {
+        duration: 0.45,
+        y: 0,
+        z: 0,
+        opacity: 1,
+        scale: 1,
+        rotationX: 0,
+        ease: "back.out(1.2)"
+      }
+    );
+  }
 </script>
 </body></html>
